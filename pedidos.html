@@ -29,7 +29,6 @@ html, body {
   min-height: 100vh;
 }
 button { font-family: inherit; cursor: pointer; }
-
 .app-header {
   position: sticky; top: 0; z-index: 50;
   display: flex; align-items: center; justify-content: space-between;
@@ -53,7 +52,6 @@ button { font-family: inherit; cursor: pointer; }
   70% { box-shadow: 0 0 0 8px rgba(111,199,154,0); }
   100% { box-shadow: 0 0 0 0 rgba(111,199,154,0); }
 }
-
 .kpis {
   display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
   gap: 14px; padding: 20px 24px 0; max-width: 1400px; margin: 0 auto;
@@ -70,7 +68,6 @@ button { font-family: inherit; cursor: pointer; }
   font-family: var(--font-serif); font-size: 1.8rem;
   color: var(--accent-text); margin-top: 4px;
 }
-
 .filtros-bar {
   display: flex; gap: 8px; flex-wrap: wrap;
   max-width: 1400px; margin: 16px auto 0; padding: 0 24px;
@@ -93,7 +90,6 @@ button { font-family: inherit; cursor: pointer; }
   background: rgba(0,0,0,0.18); font-size: 0.7rem;
 }
 .filtro-chip.active .contador { background: rgba(0,0,0,0.22); }
-
 .table-wrap {
   max-width: 1400px; margin: 20px auto 60px; padding: 0 24px;
   overflow-x: auto;
@@ -132,7 +128,6 @@ tbody td:last-child {
   font-family: var(--font-serif); font-size: 1.1rem;
   color: var(--accent-text); white-space: nowrap;
 }
-
 .taxa-cell { white-space: nowrap; }
 .taxa-input {
   width: 84px; padding: 7px 8px;
@@ -156,10 +151,8 @@ tbody td:last-child {
   -moz-appearance: textfield;
   appearance: textfield;
 }
-
 .endereco-cell { font-size: 0.78rem; color: var(--text-muted); max-width: 220px; }
 .endereco-cell .rotulo { color: var(--text); font-weight: 500; }
-
 .status-select {
   appearance: none;
   border: none;
@@ -180,7 +173,6 @@ tbody td:last-child {
 .status-entrega { background-color: rgba(150,120,220,0.18); color: #B79EE8; }
 .status-entregue { background-color: rgba(70,160,110,0.18); color: #6FC79A; }
 .status-cancelado { background-color: rgba(200,90,80,0.18); color: #E8806F; }
-
 .acoes { display: flex; gap: 6px; }
 .btn-wa {
   width: 38px; height: 38px; border-radius: 50%; border: none;
@@ -203,31 +195,72 @@ tbody td:last-child {
   border-color: var(--accent);
   color: var(--accent-text);
 }
-
 .empty-state {
   text-align: center; color: var(--text-muted);
   padding: 60px 20px; font-size: 0.9rem;
 }
-
 #cupomArea { display: none; }
 
+/* ===== IMPRESSÃO — cupom 58mm ===== */
 @media print {
+  @page { size: 58mm auto; margin: 0; }
+  html, body { background: #fff !important; margin: 0; }
   body * { visibility: hidden; }
   #cupomArea, #cupomArea * { visibility: visible; }
   #cupomArea {
-    display: block; position: absolute; left: 0; top: 0;
-    width: 80mm; padding: 4mm;
-    font-family: 'Courier New', monospace; font-size: 11px; color: #000;
+    display: block;
+    position: absolute;
+    left: 0;
+    top: 0;
+    width: 58mm;
+    padding: 2mm 3mm;          /* área útil ~52mm */
+    box-sizing: border-box;
+    font-family: Arial, 'DejaVu Sans', sans-serif;
+    font-size: 10.5pt;
+    line-height: 1.25;
+    color: #000;
+    background: #fff;
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
   }
-  .cupom-titulo { text-align: center; font-size: 14px; font-weight: bold; margin-bottom: 6px; }
-  .cupom-linha { border-top: 1px dashed #000; margin: 6px 0; }
-  .cupom-item { display: flex; justify-content: space-between; margin-bottom: 2px; }
-  .cupom-total { font-weight: bold; font-size: 13px; }
+  .cupom-titulo {
+    text-align: center;
+    font-size: 13pt;
+    font-weight: 700;
+    letter-spacing: 0.4px;
+    margin: 0 0 4px;
+  }
+  .cupom-centro { text-align: center; }
+  .cupom-mini { font-size: 9.5pt; }
+  .cupom-linha { border-top: 1px dashed #000; margin: 4px 0; }
+  .cupom-item {
+    display: flex;
+    justify-content: space-between;
+    gap: 4px;
+    margin: 0 0 2px;
+    font-size: 10.5pt;
+  }
+  .cupom-item span:first-child { padding-right: 4px; word-break: break-word; }
+  .cupom-item span:last-child { white-space: nowrap; }
+  .cupom-produto {
+    font-size: 11.5pt;
+    font-weight: 700;
+  }
+  .cupom-extras {
+    font-size: 9.5pt;
+    padding-left: 2mm;
+    margin: 0 0 3px;
+    word-break: break-word;
+  }
+  .cupom-total {
+    font-size: 15pt;
+    font-weight: 700;
+    margin-top: 3px;
+  }
 }
 </style>
 </head>
 <body>
-
 <header class="app-header">
   <div class="wordmark">monta<span>í</span> · pedidos</div>
   <div class="header-right">
@@ -236,7 +269,6 @@ tbody td:last-child {
     <button class="btn-mini" id="btnSom">🔔 Som: ligado</button>
   </div>
 </header>
-
 <div class="kpis">
   <div class="kpi">
     <div class="label">Pedidos hoje</div>
@@ -251,7 +283,6 @@ tbody td:last-child {
     <div class="value" id="kpiPendentes">0</div>
   </div>
 </div>
-
 <div class="filtros-bar" id="filtrosBar">
   <button class="filtro-chip active" data-filtro="todos" data-label="Todos">Todos</button>
   <button class="filtro-chip" data-filtro="pendente" data-label="Pendente">Pendente</button>
@@ -260,7 +291,6 @@ tbody td:last-child {
   <button class="filtro-chip" data-filtro="entregue" data-label="Entregue">Entregue</button>
   <button class="filtro-chip" data-filtro="cancelado" data-label="Cancelado">Cancelado</button>
 </div>
-
 <div class="table-wrap">
   <table>
     <thead>
@@ -281,10 +311,8 @@ tbody td:last-child {
     </tbody>
   </table>
 </div>
-
 <div id="cupomArea"></div>
-
 <script src="js/config.js"></script>
-<script type="module" src="js/pedidos.js?v=8"></script>
+<script type="module" src="js/pedidos.js?v=9"></script>
 </body>
 </html>
